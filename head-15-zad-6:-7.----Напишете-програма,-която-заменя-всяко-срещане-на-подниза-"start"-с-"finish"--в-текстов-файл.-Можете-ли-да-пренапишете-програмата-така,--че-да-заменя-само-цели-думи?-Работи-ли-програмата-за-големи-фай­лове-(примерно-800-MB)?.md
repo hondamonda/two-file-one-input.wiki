@@ -3,7 +3,7 @@
 че да заменя само цели думи? Работи ли програмата за големи фай­лове (примерно 800 MB)?
 
 
-
+\\bstart\\b - get only word
 
 
 
@@ -21,7 +21,7 @@ public class exam {
 	
 	public static void main(String[] args) throws IOException {
 		
-		String oldWord = "start";
+		String oldWord = "\\bstart\\b";
 		String word = "finish";
 		String file = "C:\\Users\\viki\\Desktop\\buky\\test.txt";
 		String newFile = "C:\\Users\\viki\\Desktop\\buky\\zad3.txt";
@@ -32,18 +32,18 @@ public class exam {
 		try {
 			fis = new FileInputStream(file);
 		} catch (FileNotFoundException e1) {
-			System.out.println("File " + file +" not found");
+			System.out.println("Input file " + file +" not found");
 		}
 		br = new BufferedReader(new InputStreamReader(fis));
 		String line = null;
 		ArrayList<String> al = new ArrayList<String>();
 		while((line = br.readLine()) != null) {
-			al.add(line.replace(oldWord, word));
+			al.add(line.replaceAll(oldWord, word));
 		}
         try {
 			ps = new PrintStream(newFile);
 		} catch (FileNotFoundException e) {
-			System.out.println("File " + newFile +" not found");
+			System.out.println("Outputfile " + newFile +" not found");
 		}
         for (String i : al) {
         	ps.println(i);	
